@@ -23,6 +23,7 @@ export default function Document({ children }: { children: React.ReactNode }) {
         <meta httpEquiv="content-type" content="text/html; charset=UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="naver-site-verification" content="379a5ac8e5c6d8d023affe7f0d558e14d67f66f4" />
+        <meta name="google-adsense-account" content="ca-pub-4246411180429038" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="사툰사툰" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
