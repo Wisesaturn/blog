@@ -13,6 +13,7 @@ export const loader = async () => {
     { loc: `${HOST_URL}/posts`, priority: '0.80', changeFreq: 'weekly' },
     { loc: `${HOST_URL}/snippets`, priority: '0.80', changeFreq: 'weekly' },
     { loc: `${HOST_URL}/projects`, priority: '0.80', changeFreq: 'weekly' },
+    { loc: `${HOST_URL}/privacy`, priority: '0.30' },
     ...posts.map(({ path, lastmod }) => ({
       loc: `${HOST_URL}${path}`,
       lastmod,
