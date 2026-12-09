@@ -58,5 +58,13 @@ export async function loader({ params }: LoaderFunctionArgs) {
 
 export default function Route() {
   const { post, neighbors } = useLoaderData<typeof loader>();
-  return <PostDetailPage post={post} neighbors={neighbors} />;
+  // 글 아래의 링크로 다른 글에 가면 같은 라우트라 화면이 그대로 남는다. 글마다 새로 그려야
+  // 댓글(giscus 는 처음 그릴 때의 제목으로 글을 찾는다)과 목차가 이전 글 것으로 남지 않는다
+  return (
+    <PostDetailPage
+      key={`${post.category}/${post.plain_title}`}
+      post={post}
+      neighbors={neighbors}
+    />
+  );
 }
