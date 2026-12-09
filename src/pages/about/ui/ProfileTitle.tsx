@@ -3,8 +3,7 @@ import { useNavigate } from 'react-router';
 
 import Title from '@/commons/ui/Title';
 import Button from '@/commons/ui/button/Button';
-
-import profile from '../assets/profile.jpg';
+import profile from '@/commons/assets/profile.jpg';
 
 export default function ProfileTitle({ animation }: GlobalAnimation) {
   const navigate = useNavigate();

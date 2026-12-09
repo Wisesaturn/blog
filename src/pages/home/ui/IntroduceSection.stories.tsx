@@ -1,3 +1,5 @@
+import { MemoryRouter } from 'react-router';
+
 import IntroduceSection from './IntroduceSection';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -8,6 +10,13 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
+  decorators: [
+    (StoryChildren) => (
+      <MemoryRouter initialEntries={['/']}>
+        <StoryChildren />
+      </MemoryRouter>
+    ),
+  ],
 } satisfies Meta<typeof IntroduceSection>;
 
 export default meta;

@@ -46,7 +46,7 @@ export default {
   appDirectory: 'src/app',
 
   /**
-   * 글과 프로젝트, 스니펫의 목록과 상세를 빌드 때 HTML 로 굽는다. 상세 경로는 sitemap 과 같은 함수로 만든다.
+   * 홈과 개인정보처리방침, 글과 프로젝트, 스니펫의 목록과 상세를 빌드 때 HTML 로 굽는다. 상세 경로는 sitemap 과 같은 함수로 만든다.
    *
    * 목록의 검색, 카테고리, 정렬은 브라우저에서 쿼리스트링으로 걸러서(`filterPosts`) 한 벌을 구워도 된다.
    * 발행 뒤에도 바뀌는 조회수와 좋아요는 굽지 않고 브라우저가 통계 API 로 받아 끼운다 (#119).
@@ -54,6 +54,8 @@ export default {
   async prerender() {
     const { posts, projects, snippets } = await loadContentPaths();
     return [
+      '/',
+      '/privacy',
       '/posts',
       '/snippets',
       '/projects',
