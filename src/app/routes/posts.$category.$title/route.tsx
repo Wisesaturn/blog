@@ -9,13 +9,14 @@ import {
 
 import { PostDetailPage } from '@/pages/post-detail';
 
-import { getPost } from '@/entities/post/index.server';
+import { getPost, getPosts } from '@/entities/post/index.server';
 
 import codeStyles from '@/commons/styles/etc/code-theme.css?url';
 import formatStyleSheet from '@/commons/lib/formatStyleSheet';
 import { DETAIL_CACHE_CONTROL } from '@/commons/config/cache';
 
 import formatHeadTags from '../../lib/formatHeadTags';
+import getPostNeighbors from '../../lib/getPostNeighbors';
 
 // meta
 export const meta: MetaFunction = (args) => {
@@ -41,10 +42,12 @@ export async function loader({ params }: LoaderFunctionArgs) {
   }
   if (!category || !title) throw new Error();
 
-  const resolvedPost = await getPost({ category, title });
+  // 같은 카테고리 글과 앞뒤 글은 전체 목록에서 고른다. 고른 링크만 넘겨 상세 응답에 목록 전체가 실리지 않게 한다
+  const [resolvedPost, posts] = await Promise.all([getPost({ category, title }), getPosts()]);
+  const neighbors = getPostNeighbors({ posts, current: resolvedPost });
 
   return data(
-    { post: resolvedPost },
+    { post: resolvedPost, neighbors },
     {
       headers: {
         'Cache-Control': DETAIL_CACHE_CONTROL,
@@ -54,6 +57,6 @@ export async function loader({ params }: LoaderFunctionArgs) {
 }
 
 export default function Route() {
-  const { post } = useLoaderData<typeof loader>();
-  return <PostDetailPage post={post} />;
+  const { post, neighbors } = useLoaderData<typeof loader>();
+  return <PostDetailPage post={post} neighbors={neighbors} />;
 }
